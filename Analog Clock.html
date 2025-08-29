@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analog Clock with Numbers</title>
+<style>
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    font-family: 'Roboto', sans-serif;
+}
+
+.analog-clock {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border: 12px solid #fff;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.05);
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Clock numbers */
+.number {
+    position: absolute;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.5rem;
+    transform: translate(-50%, -50%);
+}
+
+/* Clock hands */
+.hand {
+    position: absolute;
+    width: 50%;
+    background-color: #fff;
+    top: 50%;
+    transform-origin: 100%;
+    transform: rotate(90deg);
+    border-radius: 2px;
+    transition: all 0.05s ease-in-out;
+}
+
+.hour {
+    height: 8px;
+    background-color: #f0f0f0;
+}
+
+.minute {
+    height: 5px;
+    background-color: #a0a0a0;
+}
+
+.second {
+    height: 2px;
+    background-color: #ff4c4c;
+}
+
+.center-dot {
+    width: 14px;
+    height: 14px;
+    background-color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+</style>
+</head>
+<body>
+
+<div class="analog-clock" id="clock">
+    <div class="hand hour" id="hour-hand"></div>
+    <div class="hand minute" id="minute-hand"></div>
+    <div class="hand second" id="second-hand"></div>
+    <div class="center-dot"></div>
+</div>
+
+<script>
+// Place numbers around the clock
+const clock = document.getElementById('clock');
+for (let i = 1; i <= 12; i++) {
+    const number = document.createElement('div');
+    number.className = 'number';
+    number.textContent = i;
+    const angle = (i * 30) * Math.PI / 180; // convert to rad
+    const radius = 120; // distance from center
+    const x = 150 + radius * Math.sin(angle);
+    const y = 150 - radius * Math.cos(angle);
+    number.style.left = x + 'px';
+    number.style.top = y + 'px';
+    clock.appendChild(number);
+}
+
+function updateClock() {
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+
+    const hourDeg = ((hours % 12) + minutes / 60) * 30;
+    const minuteDeg = (minutes + seconds / 60) * 6;
+    const secondDeg = seconds * 6;
+
+    document.getElementById('hour-hand').style.transform = `rotate(${hourDeg}deg)`;
+    document.getElementById('minute-hand').style.transform = `rotate(${minuteDeg}deg)`;
+    document.getElementById('second-hand').style.transform = `rotate(${secondDeg}deg)`;
+}
+
+// Update every second
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
